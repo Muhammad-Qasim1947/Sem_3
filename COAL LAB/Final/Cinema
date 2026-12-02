@@ -27,10 +27,6 @@ TicketBooking  PROTO, pArr:PTR DWORD, rows:DWORD , cols:DWORD , tickets:DWORD
     foundMsg   BYTE "Movie Found!",0
     indexMsg   BYTE "Movie Index: ",0
     invalidMsg BYTE "Invalid Movie ID",0
-    
-    tickets dword ?
-
-    askinput byte "Enter The Number Of Tickets : " , 0
 .code
 main PROC
     mov edx, OFFSET msg1
