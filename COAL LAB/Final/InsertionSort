@@ -1,0 +1,70 @@
+INCLUDE Irvine32.inc
+
+InsertionSort PROTO, array:PTR DWORD, count:DWORD
+SelectionSort PROTO, array:PTR DWORD, count:DWORD
+
+.data
+    Parray  DWORD 3, 1, 7, 5, 2, 9, 4, 3
+    msgArr BYTE "Sorted array: ",0
+
+.code
+main PROC
+    INVOKE InsertionSort , addr Parray , lengthof Parray
+    mov edx, OFFSET msgArr
+    call WriteString
+
+    mov esi, 0
+printloop :
+    cmp esi , lengthof Parray
+    jge exitprogram
+
+    mov eax , Parray[esi * 4 ]
+    call writeint
+
+    inc esi
+    jmp printloop
+exitprogram:
+    call crlf
+  
+    exit
+main ENDP
+
+InsertionSort PROC , array:PTR DWORD , count:DWORD
+    MOV ESI , 1
+OUTERLOOP :
+    cmp esi , count
+    jge finish
+
+    mov edi , array
+    mov eax , [edi + esi * 4]
+    mov ebx , eax
+
+    mov edi , esi
+    dec edi
+INNERLOOP :
+    cmp edi , 0
+    jl insertkey
+
+    mov eax , array
+    mov eax , [eax + edi * 4]
+
+    cmp eax , ebx
+    jle insertkey
+
+    mov edx , array
+    mov [edx + edi * 4 + 4 ], eax
+
+    dec edi ;
+    jmp INNERLOOP
+insertkey :
+    mov eax , array
+    mov [eax + edi * 4 + 4] , ebx
+
+    inc esi
+    jmp OUTERLOOP
+finish :
+    ret
+
+InsertionSort ENDP
+
+END main
