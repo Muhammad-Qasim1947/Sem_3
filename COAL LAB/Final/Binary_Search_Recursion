@@ -1,0 +1,64 @@
+INCLUDE Irvine32.inc
+
+binarysearch PROTO , pArr:ptr dword , lo:sdword , hi:sdword , key:dword 
+
+.data
+    arr         DWORD 2, 5, 8, 12, 16, 23, 38   
+    target      DWORD 23                        
+    msgfound    BYTE "FOUND AT INDEX : ",0
+    msgnotfound BYTE "NOT FOUND",0
+.code
+main PROC
+    INVOKE binarysearch, ADDR arr, 0, 6, target 
+
+    cmp eax, -1
+    je  printnotfound
+
+    mov edx, OFFSET msgfound
+    call WriteString
+    call WriteDec              
+    call Crlf
+    exit
+
+PrintNotFound:
+    mov edx, OFFSET msgnotfound
+    call WriteString
+    call Crlf
+    exit
+    exit
+main ENDP
+
+binarysearch PROC , pArr:ptr dword , lo:sdword , hi:sdword , key:dword
+    mov eax , lo
+    cmp eax , hi
+    jg notfound
+
+    add eax , hi
+    shr eax , 1
+    mov ebx , eax
+
+    mov esi , pArr
+    mov ecx , [esi + ebx * 4]
+    cmp ecx , key
+    je found
+    jg goleft
+
+    lea ecx , [ebx + 1]
+    INVOKE binarysearch , pArr , ecx , hi , key
+    jmp done
+goleft :
+    lea ecx , [ebx - 1]
+    INVOKE binarysearch , pArr , lo , ecx , key
+    jmp done
+Found:
+    mov eax, ebx            
+    jmp Done
+
+NotFound:
+    mov eax, -1              
+
+Done:
+    ret
+binarysearch ENDP
+
+END main
