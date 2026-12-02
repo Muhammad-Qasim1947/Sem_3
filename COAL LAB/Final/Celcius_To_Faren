@@ -1,0 +1,67 @@
+INCLUDE Irvine32.inc
+.data
+	temp dword 5 dup(?)
+	   
+	prompt BYTE "Enter Celsius value: ",0
+    msgC   BYTE "Celsius values:",0
+    msgF   BYTE "Fahrenheit values:",0
+
+.code
+main PROC
+	mov ecx , lengthof temp
+	mov esi , offset temp
+L1: 
+    mov edx, OFFSET prompt
+    call WriteString
+    call ReadInt                
+    mov [esi], eax
+    add esi, 4
+    loop L1
+
+    mov edx, OFFSET msgC
+    call WriteString
+    call Crlf
+
+    mov esi, OFFSET temp
+    mov ecx, 5
+showC:
+    mov eax, [esi]
+    call WriteInt
+    mov al, ' '
+    call WriteChar
+    add esi, 4
+    loop showC
+    call Crlf
+
+    mov ecx , lengthof temp
+    mov esi , offset temp
+converttemp:
+    mov eax , [esi]
+    imul eax , 9
+    mov ebx , 5
+    mov ebx, 5
+    cdq                    
+    idiv ebx 
+    add eax , 32
+    mov [esi], eax
+    add esi, 4
+    loop converttemp
+
+    mov edx, OFFSET msgF
+    call WriteString
+    call Crlf
+
+    mov esi, OFFSET temp
+    mov ecx, 5
+showF:
+    mov eax, [esi]
+    call WriteInt
+    mov al, ' '
+    call WriteChar
+    add esi, 4
+    loop showF
+    call Crlf
+
+exit
+main ENDP
+END main
